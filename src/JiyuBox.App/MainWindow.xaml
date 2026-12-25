@@ -1,8 +1,8 @@
-﻿<Window x:Class="JiyuBox.MainWindow"
+<Window x:Class="JiyuBox.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="极域工具箱 · JiyuBox" Height="620" Width="780"
-        MinHeight="560" MinWidth="720"
+        Title="PS工具箱" Icon="pack://application:,,,/ps.ico" Height="860" Width="800"
+        MinHeight="820" MinWidth="760"
         Background="{StaticResource BgBrush}"
         WindowStartupLocation="CenterScreen"
         FontFamily="Microsoft YaHei UI, Segoe UI"
@@ -14,6 +14,7 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!-- 标题栏 -->
@@ -21,9 +22,9 @@
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Width="4" Height="26" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,0,10,0" />
                 <StackPanel>
-                    <TextBlock Text="极域工具箱" Foreground="{StaticResource TextBrush}"
+                    <TextBlock Text="PS工具箱" Foreground="{StaticResource TextBrush}"
                                FontSize="20" FontWeight="SemiBold" />
-                    <TextBlock x:Name="SubtitleText" Text="JiyuBox 0.1.0 · 只挂起不杀进程"
+                    <TextBlock x:Name="SubtitleText" Text="PS工具箱 · 图像处理辅助工具"
                                Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,2,0,0" />
                 </StackPanel>
             </StackPanel>
@@ -116,13 +117,15 @@
 
                     <StackPanel Grid.Row="1">
                         <Button x:Name="BtnWindowize" Style="{StaticResource PrimaryButton}" Click="OnWindowize"
-                                Content="窗口化广播　Ctrl+Alt+W" />
+                                Content="窗口化屏幕　Ctrl+Alt+W" />
                         <Button x:Name="BtnBlack" Style="{StaticResource ActionButton}" Click="OnExitBlack"
-                                Content="退出黑屏安静　Ctrl+Alt+B" />
+                                Content="退出黑屏　Ctrl+Alt+B" />
                         <Button x:Name="BtnInput" Style="{StaticResource ActionButton}" Click="OnToggleInput"
-                                Content="解除键鼠锁" />
+                                Content="解除输入锁" />
                         <Button x:Name="BtnSuspend" Style="{StaticResource ActionButton}" Click="OnToggleSuspend"
-                                Content="挂起极域　Ctrl+Alt+P" />
+                                Content="冻结目标　Ctrl+Alt+P" />
+                        <Button x:Name="BtnForceExit" Style="{StaticResource ActionButton}" Click="OnForceExit"
+                                Content="强制退出目标" />
                         <Separator Background="#2A3040" Margin="0,6,0,10" />
                         <Button x:Name="BtnRestore" Style="{StaticResource ActionButton}" Click="OnRestore"
                                 Content="全部还原" />
@@ -131,8 +134,49 @@
             </Border>
         </Grid>
 
+        <!-- 同学机 -->
+        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0">
+            <StackPanel>
+                <TextBlock Text="同学机" Foreground="{StaticResource TextBrush}"
+                           FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="目标 IP" Style="{StaticResource Label}" Width="54" />
+                    <TextBox Grid.Row="0" Grid.Column="1" x:Name="TargetBox" Style="{StaticResource Input}"
+                             Margin="0,0,12,0" Text="192.168.1.0/24" />
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="端口" Style="{StaticResource Label}" Width="40" />
+                    <TextBox Grid.Row="0" Grid.Column="3" x:Name="PortBox" Style="{StaticResource Input}"
+                             Width="76" Text="4705" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="消息/命令" Style="{StaticResource Label}"
+                               Width="54" Margin="0,8,0,0" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" x:Name="PayloadBox"
+                             Style="{StaticResource Input}" Margin="0,8,0,0" Text="Hello!" />
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Margin="54,8,0,0">
+                    <Button Style="{StaticResource SmallButton}" Click="OnSendMessage" Content="发消息" />
+                    <Button Style="{StaticResource SmallButton}" Click="OnExecCommand" Content="执行命令" />
+                    <Button Style="{StaticResource SmallButton}" Click="OnShutdown" Content="关机" />
+                    <Button Style="{StaticResource SmallButton}" Click="OnReboot" Content="重启" />
+                </StackPanel>
+
+                <TextBlock Text="IP 支持：192.168.1.10 ／ 192.168.1.10-30 ／ 192.168.1.0/24（多个用 ; 分隔）；关机/重启直接发送，消息与命令使用上面的内容。"
+                           Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="54,8,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
         <!-- 日志 -->
-        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="10,8">
+        <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="10,8">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -163,7 +207,7 @@
         </Border>
 
         <!-- 底栏 -->
-        <Grid Grid.Row="3" Margin="2,10,2,0">
+        <Grid Grid.Row="4" Margin="2,10,2,0">
             <TextBlock x:Name="ElevationText" Foreground="{StaticResource MutedBrush}" FontSize="11"
                        VerticalAlignment="Center" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

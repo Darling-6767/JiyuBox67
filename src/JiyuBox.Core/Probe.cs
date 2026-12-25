@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Text;
 
 namespace JiyuBox.Core;
@@ -53,7 +53,7 @@ public sealed class Probe(AdapterProfile adapter)
 
     public ProbeResult Scan()
     {
-        var peers = FindProcesses();
+        var peers = ProcessInventory.Find(Adapter);
         var windows = peers.Count == 0 ? new List<WindowInfo>() : EnumeratePeerWindows(peers);
 
         var broadcast = windows
@@ -73,7 +73,7 @@ public sealed class Probe(AdapterProfile adapter)
             .FirstOrDefault(v => !string.IsNullOrWhiteSpace(v));
 
         var summary = peers.Count == 0
-            ? $"未检测到极域进程（适配档：{Adapter.Name}）"
+            ? $"未检测到目标进程（模式：{Adapter.Name}）"
             : $"检测到 {peers.Count} 个进程" +
               (broadcast is null ? "，当前没有全屏广播" : "，正在全屏广播") +
               (black is null ? "" : "，疑似黑屏安静");
@@ -101,70 +101,6 @@ public sealed class Probe(AdapterProfile adapter)
             if (w.Title.Contains(h, StringComparison.OrdinalIgnoreCase)) score += 1;
         }
         return score;
-    }
-
-    private List<PeerProcess> FindProcesses()
-    {
-        var wanted = new HashSet<string>(Adapter.ProcessNames, StringComparer.OrdinalIgnoreCase);
-        var list = new List<PeerProcess>();
-
-        foreach (var p in Process.GetProcesses())
-        {
-            try
-            {
-                var name = p.ProcessName + ".exe";
-                if (!wanted.Contains(name) && !wanted.Contains(p.ProcessName))
-                    continue;
-
-                var path = TryGetPath((uint)p.Id);
-                list.Add(new PeerProcess((uint)p.Id, name, path, TryVersion(path), SafeResponding(p)));
-            }
-            catch
-            {
-                // 进程可能在枚举过程中退出
-            }
-            finally
-            {
-                p.Dispose();
-            }
-        }
-
-        return list;
-    }
-
-    private static bool SafeResponding(Process p)
-    {
-        try { return p.Responding; } catch { return false; }
-    }
-
-    private static string? TryGetPath(uint pid)
-    {
-        var h = Native.OpenProcess(Native.PROCESS_QUERY_LIMITED_INFORMATION, false, pid);
-        if (h == IntPtr.Zero) return null;
-        try
-        {
-            var sb = new StringBuilder(1024);
-            var size = sb.Capacity;
-            return Native.QueryFullProcessImageNameW(h, 0, sb, ref size) ? sb.ToString() : null;
-        }
-        finally
-        {
-            Native.CloseHandle(h);
-        }
-    }
-
-    private static string? TryVersion(string? path)
-    {
-        if (string.IsNullOrEmpty(path)) return null;
-        try
-        {
-            var vi = FileVersionInfo.GetVersionInfo(path);
-            return string.IsNullOrWhiteSpace(vi.FileVersion) ? vi.ProductVersion : vi.FileVersion;
-        }
-        catch
-        {
-            return null;
-        }
     }
 
     private static List<WindowInfo> EnumeratePeerWindows(IReadOnlyList<PeerProcess> peers)

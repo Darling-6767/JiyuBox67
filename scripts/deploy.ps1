@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  部署 UIAccess 版到 C:\Program Files\JiyuBox，并安装自签证书（UIAccess 的必要条件）。
+  部署 UIAccess 版到 C:\Program Files\PS工具箱，并安装自签证书（UIAccess 的必要条件）。
 
 .DESCRIPTION
   Windows 对 UIAccess 的硬性要求：
@@ -12,12 +12,12 @@
 .EXAMPLE
   # 管理员 PowerShell
   .\deploy.ps1
-  .\deploy.ps1 -Source .\  -Target 'C:\Program Files\JiyuBox'
+  .\deploy.ps1 -Source .\  -Target 'C:\Program Files\PS工具箱'
 #>
 [CmdletBinding()]
 param(
     [string]$Source = $PSScriptRoot,
-    [string]$Target = 'C:\Program Files\JiyuBox'
+    [string]$Target = 'C:\Program Files\PS工具箱'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -27,9 +27,9 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
     throw '请用「以管理员身份运行」启动 PowerShell 后再执行本脚本。'
 }
 
-$exe = Join-Path $Source 'JiyuBox.exe'
-$cer = Join-Path $Source 'JiyuBox-CodeSign.cer'
-if (-not (Test-Path $exe)) { throw "找不到 JiyuBox.exe：$exe" }
+$exe = Join-Path $Source 'PS工具箱.exe'
+$cer = Join-Path $Source 'PSBox-CodeSign.cer'
+if (-not (Test-Path $exe)) { throw "找不到 PS工具箱.exe：$exe" }
 if (-not (Test-Path $cer)) { throw "找不到证书 $cer，请先运行 sign.ps1" }
 
 $sig = Get-AuthenticodeSignature -FilePath $exe
@@ -46,12 +46,12 @@ Write-Host "==> 复制到 $Target" -ForegroundColor Cyan
 if (-not (Test-Path $Target)) { New-Item -ItemType Directory -Path $Target -Force | Out-Null }
 
 # 先结束正在运行的实例，避免文件占用
-Get-Process JiyuBox -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Get-Process "PS工具箱" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 400
 
 Copy-Item (Join-Path $Source '*') $Target -Recurse -Force
 
-$targetExe = Join-Path $Target 'JiyuBox.exe'
+$targetExe = Join-Path $Target 'PS工具箱.exe'
 Write-Host "==> 校验 UIAccess 清单" -ForegroundColor Cyan
 $manifest = & mt.exe -inputresource:"$targetExe;#1" -out:- 2>$null
 if ($LASTEXITCODE -ne 0 -or -not $manifest) {

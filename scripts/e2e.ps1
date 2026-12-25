@@ -22,7 +22,7 @@ if ([string]::IsNullOrWhiteSpace($BuildDir)) {
 }
 $devDir = Join-Path $BuildDir 'dev'
 $toolsDir = Join-Path $BuildDir 'tools'
-$appExe = Join-Path $devDir 'JiyuBox.exe'
+$appExe = Join-Path $devDir 'PS工具箱.exe'
 $peerExe = Join-Path $toolsDir 'FakePeer.exe'
 $results = New-Object System.Collections.Generic.List[string]
 $failed = 0
@@ -72,7 +72,7 @@ function Get-Style([IntPtr]$hwnd) {
 }
 
 # 0. 清理
-Get-Process JiyuBox, FakePeer -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process "PS工具箱", FakePeer -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Milliseconds 400
 Remove-Item (Join-Path $env:TEMP 'fakepeer_hwnd.txt') -ErrorAction SilentlyContinue
 
@@ -106,7 +106,7 @@ Check '初始状态：无标题栏' (-not $before.Captioned) ("style=0x{0:X}" -f
 # 3. 起工具箱
 $app = Start-Process -FilePath $appExe -WorkingDirectory $devDir -PassThru
 Start-Sleep -Seconds 3
-Check 'JiyuBox 进程存活' (-not $app.HasExited) "pid=$($app.Id)"
+Check 'PS工具箱 进程存活' (-not $app.HasExited) "pid=$($app.Id)"
 
 # 4. 发全局热键窗口化
 Send-Hotkey
@@ -121,7 +121,7 @@ Check '窗口化后不再是全屏' ($after.Width -lt $before.Width) "$($after.W
 #    这里改用再发一次热键无法还原，故仅校验窗口化；还原逻辑由冒烟测试覆盖）
 
 # 6. 收尾
-$log = Get-ChildItem (Join-Path $env:LOCALAPPDATA 'JiyuBox\logs') -Filter *.log |
+$log = Get-ChildItem (Join-Path $env:LOCALAPPDATA 'PSBox\logs') -Filter *.log |
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
 $logTail = if ($log) { Get-Content $log.FullName -Tail 6 -Encoding UTF8 } else { @() }
 

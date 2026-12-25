@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 
 namespace JiyuBox.Core;
 
@@ -90,7 +90,7 @@ public sealed class WindowService
 
         return hidden || !Native.IsWindowVisible(hwnd)
             ? ActionOutcome.Ok("已退出黑屏", "ShowWindow(SW_HIDE) + WM_CLOSE")
-            : ActionOutcome.Fail("黑屏窗口未响应", "可能已被极域锁定，可尝试挂起极域后再处理");
+            : ActionOutcome.Fail("黑屏窗口未响应", "可能已被目标锁定，可尝试冻结后再处理");
     }
 
     /// <summary>按记录还原所有改动过的窗口。</summary>

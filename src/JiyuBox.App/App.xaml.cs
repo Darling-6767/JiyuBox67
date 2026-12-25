@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using Application = System.Windows.Application;
 using MessageBox = System.Windows.MessageBox;
 using System.Windows.Threading;
@@ -11,10 +11,10 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
-        _singleInstance = new Mutex(true, @"Global\JiyuBox.SingleInstance", out var isFirst);
+        _singleInstance = new Mutex(true, @"Global\PSBox.SingleInstance", out var isFirst);
         if (!isFirst)
         {
-            MessageBox.Show("极域工具箱已经在运行了，请看任务栏托盘。", "JiyuBox",
+            MessageBox.Show("PS工具箱已经在运行了，请看任务栏托盘。", "PS工具箱",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();
             return;
@@ -25,7 +25,7 @@ public partial class App : Application
         {
             try
             {
-                MessageBox.Show($"程序发生未处理异常：{args.ExceptionObject}", "JiyuBox",
+                MessageBox.Show($"程序发生未处理异常：{args.ExceptionObject}", "PS工具箱",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch { /* 退出路径上忽略 */ }
@@ -40,7 +40,7 @@ public partial class App : Application
 
     private void OnUnhandled(object? sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        MessageBox.Show($"操作失败：{e.Exception.Message}", "JiyuBox",
+        MessageBox.Show($"操作失败：{e.Exception.Message}", "PS工具箱",
             MessageBoxButton.OK, MessageBoxImage.Warning);
         e.Handled = true;
     }

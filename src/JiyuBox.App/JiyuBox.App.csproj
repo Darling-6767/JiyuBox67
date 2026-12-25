@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -10,13 +10,22 @@
     <LangVersion>latest</LangVersion>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
-    <AssemblyName>JiyuBox</AssemblyName>
+    <AssemblyName>PS工具箱</AssemblyName>
     <RootNamespace>JiyuBox</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.4.0</Version>
+    <AssemblyTitle>PS工具箱</AssemblyTitle>
+    <Product>PS工具箱</Product>
+    <Company>PS工具箱</Company>
+    <Description>图像处理辅助工具</Description>
+    <ApplicationIcon>ps.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
     <NoWarn>$(NoWarn);WFAC010</NoWarn>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="ps.ico" />
+  </ItemGroup>
 
   <!-- UiAccess=true 时换成需要签名 + 安装到 Program Files 的清单 -->
   <PropertyGroup Condition="'$(UiAccess)' == 'true'">

@@ -24,20 +24,22 @@ public sealed class AdapterProfile
 
     public static AdapterProfile Jiyu2016() => new()
     {
-        Name = "极域电子教室 2016",
-        ProcessNames = new() { "StudentMain.exe", "StudentDisplay.exe", "TopSrv.exe" },
+        Name = "标准模式 2016",
+        ProcessNames = new() { "StudentMain.exe", "StudentDisplay.exe", "StudentNotify.exe", "TopSrv.exe",
+                               "MasterHelper.exe", "GATESRV.exe" },
         BroadcastHints = new() { "TD", "TopDomain", "Student" },
         BlackScreenHints = new() { "Black", "ScreenLock", "TDBlack" },
-        Notes = "2016 版学生端主进程 StudentMain.exe；广播窗口为全屏置顶无边框窗口。"
+        Notes = "2016 学生端主进程 StudentMain.exe，另含守护进程；屏幕窗口为全屏置顶无边框。"
     };
 
     public static AdapterProfile Jiyu2021() => new()
     {
-        Name = "极域电子教室 2021 (v6)",
-        ProcessNames = new() { "StudentMain.exe", "StudentDisplay.exe", "TopSrv.exe", "Student.exe" },
+        Name = "标准模式 2021 (v6)",
+        ProcessNames = new() { "StudentMain.exe", "StudentDisplay.exe", "StudentNotify.exe", "Student.exe",
+                               "TopSrv.exe", "MasterHelper.exe", "GATESRV.exe" },
         BroadcastHints = new() { "TD", "Mythware", "Student" },
         BlackScreenHints = new() { "Black", "ScreenLock", "TDBlack", "Quiet" },
-        Notes = "2021 v6 学生端可能同时存在 StudentMain.exe 与 StudentDisplay.exe 两个进程。"
+        Notes = "2021 v6 学生端可能同时存在 StudentMain.exe / StudentDisplay.exe 以及守护进程 MasterHelper、GATESRV。"
     };
 
     public static AdapterProfile LoadOrCreate(string path, string preset)

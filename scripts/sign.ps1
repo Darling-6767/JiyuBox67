@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  给 JiyuBox.exe 做代码签名（自签证书）。UIAccess 版本必须签名，否则 Windows 拒绝启动。
+  给 PS工具箱.exe 做代码签名（自签证书）。UIAccess 版本必须签名，否则 Windows 拒绝启动。
 
 .DESCRIPTION
   首次运行会生成一张自签代码签名证书（CurrentUser\My），并导出 .cer。
@@ -8,18 +8,18 @@
   签名使用 Set-AuthenticodeSignature（不依赖 Windows SDK 的 signtool）。
 
 .EXAMPLE
-  .\sign.ps1 -Exe .\JiyuBox.exe
+  .\sign.ps1 -Exe ".\PS工具箱.exe"
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$Exe,
-    [string]$Subject = 'CN=JiyuBox Self-Signed Code Signing',
+    [string]$Subject = 'CN=PSBox Self-Signed Code Signing',
     [string]$CerOut
 )
 
 $ErrorActionPreference = 'Stop'
 $Exe = (Resolve-Path $Exe).Path
-if (-not $CerOut) { $CerOut = Join-Path (Split-Path $Exe -Parent) 'JiyuBox-CodeSign.cer' }
+if (-not $CerOut) { $CerOut = Join-Path (Split-Path $Exe -Parent) 'PSBox-CodeSign.cer' }
 
 Write-Host "==> 查找/创建签名证书：$Subject" -ForegroundColor Cyan
 $cert = Get-ChildItem Cert:\CurrentUser\My |

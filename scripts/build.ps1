@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  一键构建 JiyuBox：按极域 2016 / 2021 两个预设，各出「便携版」和「UIAccess 版」。
+  一键构建 PS工具箱：按 2016 / 2021 两个预设，各出「便携版」和「UIAccess 版」。
 
 .DESCRIPTION
   · 便携版：普通置顶，任意目录可运行，适合先试用。
@@ -59,7 +59,7 @@ function Publish-Flavor {
 function Make-Package {
     param([string]$PresetName, [string]$Flavor, [string]$Src)
 
-    $name = "JiyuBox-$PresetName-$Flavor"
+    $name = "PS工具箱-$PresetName-$Flavor"
     $dst = Join-Path $dist $name
     if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
     New-Item -ItemType Directory -Path $dst -Force | Out-Null
@@ -94,10 +94,10 @@ if (-not $UiAccessOnly) {
 
 if (-not $PortableOnly) {
     $srcUi = Publish-Flavor $true
-    $exe = Join-Path $srcUi 'JiyuBox.exe'
+    $exe = Join-Path $srcUi 'PS工具箱.exe'
 
     Write-Host "==> 签名（UIAccess 必须）" -ForegroundColor Cyan
-    & (Join-Path $scriptDir 'sign.ps1') -Exe $exe -CerOut (Join-Path $srcUi 'JiyuBox-CodeSign.cer')
+    & (Join-Path $scriptDir 'sign.ps1') -Exe $exe -CerOut (Join-Path $srcUi 'PSBox-CodeSign.cer')
 
     foreach ($p in $presets) { Make-Package $p 'UIAccess' $srcUi | Out-Null }
 }
